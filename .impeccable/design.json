@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T18:00:00.000Z",
+  "title": "Design System: Chowseek Marketing",
+  "extensions": {
+    "colorMeta": {
+      "deep-green": { "role": "neutral", "displayName": "Deep Green", "canonical": "#0d100d", "tonalRamp": ["#0d100d", "#141914", "#1b211b", "#273025", "#384332", "#59664a", "#84956b", "#b3c58f"] },
+      "raised-green": { "role": "neutral", "displayName": "Raised Green", "canonical": "#131712", "tonalRamp": ["#131712", "#1a1f18", "#232a20", "#313a2d", "#424e3c", "#637255", "#8b9f74", "#b9cba0"] },
+      "surface-green": { "role": "neutral", "displayName": "Surface Green", "canonical": "#191d17", "tonalRamp": ["#191d17", "#20261e", "#293226", "#374431", "#4a5a42", "#6b7d5d", "#94a980", "#c0d0aa"] },
+      "surface-soft": { "role": "neutral", "displayName": "Surface Soft", "canonical": "#20251d", "tonalRamp": ["#20251d", "#293024", "#333e2d", "#43513b", "#596b4d", "#7b8f6b", "#a2b991", "#cad9b5"] },
+      "cream": { "role": "neutral", "displayName": "Cream", "canonical": "#efede4", "tonalRamp": ["#1d211b", "#33392e", "#4f5948", "#6e7a62", "#8f9d80", "#b0bd9e", "#d1dbc1", "#efede4"] },
+      "muted-cream": { "role": "neutral", "displayName": "Muted Cream", "canonical": "#b4b5a9", "tonalRamp": ["#242722", "#3d4039", "#5a5c53", "#777970", "#93968b", "#b4b5a9", "#cdcec5", "#e5e5de"] },
+      "quiet-cream": { "role": "neutral", "displayName": "Quiet Cream", "canonical": "#85897c", "tonalRamp": ["#20231e", "#383b33", "#505349", "#696d61", "#85897c", "#a1a59a", "#bec1b8", "#dadcd5"] },
+      "divider": { "role": "neutral", "displayName": "Divider", "canonical": "#343a2f", "tonalRamp": ["#0d100d", "#161a15", "#20251d", "#343a2f", "#4d5547", "#69745f", "#8c9880", "#b0bbaa"] },
+      "muted-olive": { "role": "primary", "displayName": "Muted Olive", "canonical": "#c6d996", "tonalRamp": ["#20281b", "#394629", "#566b38", "#748e4a", "#92ad62", "#aac77e", "#c6d996", "#e7f0cf"] },
+      "olive-dark": { "role": "primary", "displayName": "Olive Dark", "canonical": "#8ea85a", "tonalRamp": ["#182114", "#2f3c21", "#475c2e", "#60783d", "#78964b", "#8ea85a", "#adc27c", "#cfdfac"] },
+      "warm-orange": { "role": "secondary", "displayName": "Warm Orange", "canonical": "#cf7135", "tonalRamp": ["#25150e", "#492316", "#723820", "#98502b", "#b96131", "#cf7135", "#e39660", "#f0bf98"] },
+      "soft-orange": { "role": "secondary", "displayName": "Soft Orange", "canonical": "#efb17a", "tonalRamp": ["#2a1910", "#4f2c1b", "#78462b", "#a2603a", "#c37f4e", "#df9a66", "#efb17a", "#f8d7b9"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Space Grotesk Display", "purpose": "Hero headlines and the primary install moment." },
+      "headline": { "displayName": "Space Grotesk Headline", "purpose": "Section statements and narrative turns." },
+      "label": { "displayName": "IBM Plex Mono Label", "purpose": "Indices, metadata, and short product annotations." }
+    },
+    "shadows": [
+      { "name": "product-frame", "value": "0 26px 70px rgba(0, 0, 0, .28)", "purpose": "Ambient lift for the hero screenshot and app handoff card." },
+      { "name": "evidence-frame", "value": "0 20px 48px rgba(0, 0, 0, .22)", "purpose": "Smaller lift for the screenshot evidence rail." }
+    ],
+    "motion": [
+      { "name": "state-transition", "value": "transform .18s ease, background-color .18s ease, border-color .18s ease", "purpose": "Small, restrained control feedback." },
+      { "name": "reduced-motion", "value": "@media (prefers-reduced-motion: reduce)", "purpose": "Disable non-essential motion for users who request it." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "650px" },
+      { "name": "compact-nav", "value": "900px" },
+      { "name": "container", "value": "1180px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The primary install action used in the header, hero, and closing band.",
+      "html": "<a class=\"ds-btn-primary\" href=\"/app/\">Get Chowseek <span aria-hidden=\"true\">↗</span></a>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:49px; padding:0 20px; border:1px solid transparent; border-radius:8px; background:#c6d996; color:#0d100d; font:600 13px/1 \"Space Grotesk\", sans-serif; text-decoration:none; transition:transform .18s ease, background-color .18s ease, outline-color .18s ease; } .ds-btn-primary:hover { transform:translateY(-1px); background:#d6e5ab; } .ds-btn-primary:focus-visible { outline:3px solid #efb17a; outline-offset:4px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A quiet outlined action for secondary navigation and supporting paths.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#screens\">See the app <span aria-hidden=\"true\">↗</span></a>",
+      "css": ".ds-btn-secondary { display:inline-flex; align-items:center; gap:9px; min-height:49px; padding:0 20px; border:1px solid #343a2f; border-radius:8px; color:#c6d996; font:600 13px/1 \"Space Grotesk\", sans-serif; text-decoration:none; transition:transform .18s ease, background-color .18s ease, border-color .18s ease; } .ds-btn-secondary:hover { transform:translateY(-1px); background:#20251d; border-color:#8ea85a; } .ds-btn-secondary:focus-visible { outline:3px solid #efb17a; outline-offset:4px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "signal-nav",
+      "description": "Open navigation with the logo at left and the install action at right.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-brand\">Chowseek</span><a class=\"ds-nav-link\" href=\"/app/\">Get the app</a></nav>",
+      "css": ".ds-nav { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:22px 0; border-bottom:1px solid rgba(239,237,228,.13); color:#efede4; font-family:\"Space Grotesk\", sans-serif; } .ds-brand { font-size:18px; font-weight:600; letter-spacing:-.04em; } .ds-nav-link { color:#c6d996; font-size:13px; font-weight:600; text-decoration:none; } .ds-nav-link:hover { color:#efede4; } .ds-nav-link:focus-visible { outline:3px solid #efb17a; outline-offset:4px; }"
+    },
+    {
+      "name": "Product Screenshot Frame",
+      "kind": "card",
+      "refersTo": "product-frame",
+      "description": "A rounded portrait frame that lets the real app prove the product promise.",
+      "html": "<figure class=\"ds-product-frame\"><div class=\"ds-screen\"></div><figcaption>Map-first recommendations</figcaption></figure>",
+      "css": ".ds-product-frame { margin:0; color:#efede4; font-family:\"Space Grotesk\", sans-serif; } .ds-screen { aspect-ratio:9/19.5; border:1px solid #485044; border-radius:27px; background:#202a2f; box-shadow:0 26px 70px rgba(0,0,0,.28); } .ds-product-frame figcaption { margin-top:16px; color:#85897c; font-size:12px; line-height:1.55; text-align:center; }"
+    },
+    {
+      "name": "Capability Band",
+      "kind": "custom",
+      "refersTo": "capability-band",
+      "description": "A restrained three-part proof strip beneath the first viewport.",
+      "html": "<div class=\"ds-capability\"><div><small>01</small><strong>Ask naturally</strong><span>No filter gymnastics.</span></div><div><small>02</small><strong>See focused picks</strong><span>Mapped around you.</span></div><div><small>03</small><strong>Keep the good ones</strong><span>Save them for later.</span></div></div>",
+      "css": ".ds-capability { display:grid; grid-template-columns:repeat(3,1fr); border-block:1px solid rgba(239,237,228,.13); background:#131712; font-family:\"Space Grotesk\", sans-serif; } .ds-capability > div { padding:24px 26px 25px 0; } .ds-capability > div + div { padding-left:26px; border-left:1px solid rgba(239,237,228,.13); } .ds-capability small { display:block; margin-bottom:12px; color:#efb17a; font:500 11px/1.3 \"IBM Plex Mono\", monospace; } .ds-capability strong { display:block; color:#efede4; font-size:15px; } .ds-capability span { display:block; margin-top:5px; color:#85897c; font-size:12px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Find",
+    "overview": "Chowseek's marketing site should feel like the moment a noisy restaurant search becomes useful. The visual system borrows the app's calm map-first language: near-black green as the room, muted olive as the active signal, warm orange as a small location cue, and cream as the readable surface. Real app screens do the explaining.\n\nThe page is spacious, direct, and product-led. It favors one strong promise, one clear install path, and evidence from the actual app over decorative interface theater. The approved direction was refined after reviewing the supplied app screenshots; terminal chrome, scanlines, neon glow, and fake recommendation data are intentionally excluded.",
+    "keyCharacteristics": ["Map-first and screenshot-led", "Calm dark green surfaces with warm, restrained accents", "Large humanist sans headlines and small mono labels", "Simple borders, rounded product frames, and quiet depth"],
+    "rules": [
+      { "name": "The Quiet Find Rule", "body": "The visual system should make the product feel calmer than the problem it solves. Use contrast and spacing to reduce noise; do not add visual effects to manufacture energy.", "section": "colors" },
+      { "name": "The Two Voices Rule", "body": "Sans explains the product; mono labels the product. Never use mono for long-form marketing copy.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "A surface should be flat at rest. Depth belongs to the supplied product screens and the few objects that need to separate from the page.", "section": "elevation" }
+    ],
+    "dos": ["Do keep the app screenshots as the visual source of truth for product character.", "Do make `Get Chowseek` the clearest action in the first viewport and the close.", "Do preserve the Chowseek logo style and app-store handoff behavior.", "Do keep all interactive controls keyboard-visible and readable at WCAG 2.2 AA contrast.", "Do use orange sparingly as a location or index cue."],
+    "donts": ["Don't use terminal panels, scanlines, neon glow, fake map chrome, or cyberpunk decoration.", "Don't invent testimonials, ratings, benchmarks, prices, app-store URLs, or product behavior.", "Don't replace the supplied product screenshots with generic device mockups.", "Don't turn every section into a card grid or make every accent equally loud.", "Don't remove legal pages, consent controls, or privacy opt-out routes."]
+  }
+}

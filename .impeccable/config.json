@@ -1,0 +1,45 @@
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T19:23:24.442Z",
+        "reason": "False positive: shipped CSS defines explicit display, headline, title, and body sizes."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "privacy/index.html"
+        ],
+        "createdAt": "2026-12-02T19:23:24.477Z",
+        "reason": "False positive: shipped CSS defines explicit display, headline, title, and body sizes."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "terms/index.html"
+        ],
+        "createdAt": "2026-12-02T19:23:24.511Z",
+        "reason": "False positive: shipped CSS defines explicit display, headline, title, and body sizes."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "cookie/index.html"
+        ],
+        "createdAt": "2026-12-02T19:23:24.545Z",
+        "reason": "False positive: shipped CSS defines explicit display, headline, title, and body sizes."
+      }
+    ]
+  }
+}

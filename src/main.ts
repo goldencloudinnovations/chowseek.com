@@ -16,7 +16,7 @@ mobileMenu?.querySelectorAll('a').forEach((link) => {
   });
 });
 
-// Screenshot slots intentionally fail gracefully until real app screenshots are added.
+// Product screenshots fail gracefully if a deployed asset is unavailable.
 document.querySelectorAll<HTMLImageElement>('img[data-screenshot]').forEach((image) => {
   const showImage = () => image.closest<HTMLElement>('[data-shot-frame]')?.setAttribute('data-loaded', 'true');
   if (image.complete && image.naturalWidth > 0) showImage();
