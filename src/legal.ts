@@ -41,6 +41,14 @@ function applyTheme(theme: Theme): void {
     toggle.setAttribute('aria-label', label);
     toggle.setAttribute('title', label);
   }
+  const logoSrc = theme === 'dark' ? '/chowseek-logo-dark.svg' : '/chowseek-logo.svg';
+  document.querySelectorAll<HTMLImageElement>('.brand-mark img').forEach((img) => {
+    img.src = logoSrc;
+  });
+  const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+  if (favicon) {
+    favicon.href = logoSrc;
+  }
 }
 
 function injectHeaderThemeToggle(): void {
