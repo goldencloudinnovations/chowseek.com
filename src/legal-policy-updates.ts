@@ -1,26 +1,15 @@
 export type LegalPolicyKey = 'terms' | 'privacy';
 
-export interface LegalPolicyVersion {
+export interface LegalPolicyIndexEntry {
   revision: number;
   version: string;
-  publishedAt: string;
-  effectiveAt: string;
   url: string;
-  isCurrent: boolean;
+  versionUrl: string;
 }
 
-export interface LegalPolicySummary {
-  name: string;
-  currentRevision: number;
-  lastUpdatedAt: string;
-  effectiveAt: string;
-  currentUrl: string;
-  historyUrl: string;
-  versions: LegalPolicyVersion[];
-}
-
-export interface LegalPolicyManifest {
+export interface LegalPolicyIndex {
   schemaVersion: number;
+  versionHash: string;
   lastUpdatedAt: string;
   notification: {
     id: string;
@@ -29,46 +18,48 @@ export interface LegalPolicyManifest {
     body: string;
     policies: LegalPolicyKey[];
   };
-  policies: Record<LegalPolicyKey, LegalPolicySummary>;
+  terms: LegalPolicyIndexEntry;
+  privacy: LegalPolicyIndexEntry;
 }
 
 export interface LegalPolicyUpdateDecision {
-  manifest: LegalPolicyManifest;
+  index: LegalPolicyIndex;
+  versionHash: string;
   notificationId: string;
   shouldNotify: boolean;
   isFirstCheck: boolean;
 }
 
 /**
- * Fetch the current legal-policy manifest without relying on a cached response.
- * Native/mobile apps can use the same endpoint and comparison logic even if
- * they do not import this browser-oriented helper directly.
+ * Fetch the lightweight legal-policy index (version numbers + SHA-256 hash only)
+ * without downloading full policy documents or historical arrays.
  */
 export async function checkForLegalPolicyUpdate(
-  lastSeenNotificationId: string | null,
-  manifestUrl = 'https://chowseek.com/legal/versions.json',
+  lastSeenHashOrId: string | null,
+  indexUrl = '/legal/index.json',
 ): Promise<LegalPolicyUpdateDecision> {
-  const url = new URL(manifestUrl);
-  url.searchParams.set('_', String(Date.now()));
-
-  const response = await fetch(url, {
-    cache: 'no-store',
+  const response = await fetch(indexUrl, {
+    cache: 'no-cache',
     headers: { Accept: 'application/json' },
   });
 
   if (!response.ok) {
-    throw new Error(`Unable to check legal policy versions (${response.status})`);
+    throw new Error(`Unable to check legal policy index (${response.status})`);
   }
 
-  const manifest = (await response.json()) as LegalPolicyManifest;
-  const notificationId = manifest.notification.id;
-  const isFirstCheck = lastSeenNotificationId === null;
+  const index = (await response.json()) as LegalPolicyIndex;
+  const versionHash = index.versionHash;
+  const notificationId = index.notification.id;
+  const isFirstCheck = lastSeenHashOrId === null;
 
   return {
-    manifest,
+    index,
+    versionHash,
     notificationId,
     isFirstCheck,
-    // First launch seeds the current ID without showing an "update" notice.
-    shouldNotify: !isFirstCheck && lastSeenNotificationId !== notificationId,
+    shouldNotify:
+      !isFirstCheck &&
+      lastSeenHashOrId !== versionHash &&
+      lastSeenHashOrId !== notificationId,
   };
 }

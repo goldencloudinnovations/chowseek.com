@@ -1,6 +1,29 @@
 const THEME_KEY = 'chowseek-theme';
 
 type Theme = 'light' | 'dark';
+type PolicyKey = 'terms' | 'privacy';
+
+interface WebsiteLegalVersion {
+  revision: number;
+  version: string;
+  publishedAt: string;
+  effectiveAt: string;
+  url: string;
+  isCurrent: boolean;
+}
+
+interface WebsiteLegalManifest {
+  policies?: Partial<
+    Record<
+      PolicyKey,
+      {
+        name?: string;
+        currentRevision?: number;
+        versions?: WebsiteLegalVersion[];
+      }
+    >
+  >;
+}
 
 const year = document.querySelector<HTMLElement>('[data-year]');
 if (year) year.textContent = String(new Date().getFullYear());
@@ -8,6 +31,7 @@ if (year) year.textContent = String(new Date().getFullYear());
 let currentTheme: Theme = resolveInitialTheme();
 applyTheme(currentTheme);
 injectHeaderThemeToggle();
+void renderPolicyVersionHistory();
 
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
   try {
@@ -89,4 +113,76 @@ function injectHeaderThemeToggle(): void {
   }
   navRow.appendChild(actions);
   applyTheme(currentTheme);
+}
+
+function detectPolicyKey(): PolicyKey | null {
+  const path = window.location.pathname.toLowerCase();
+  if (path.startsWith('/terms')) return 'terms';
+  if (path.startsWith('/privacy')) return 'privacy';
+  return null;
+}
+
+function formatDate(iso: string): string {
+  const parsed = new Date(iso);
+  if (Number.isNaN(parsed.getTime())) return iso;
+  return parsed.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+async function renderPolicyVersionHistory(): Promise<void> {
+  const policyKey = detectPolicyKey();
+  const main = document.querySelector<HTMLElement>('.legal-main');
+  if (!policyKey || !main || main.querySelector('[data-legal-version-history]')) return;
+
+  try {
+    const response = await fetch('/legal/versions.json', {
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) return;
+    const manifest = (await response.json()) as WebsiteLegalManifest;
+    const policy = manifest.policies?.[policyKey];
+    const versions = policy?.versions;
+    if (!versions || versions.length === 0) return;
+
+    const section = document.createElement('section');
+    section.className = 'legal-section legal-version-history';
+    section.dataset.legalVersionHistory = '';
+    section.setAttribute('aria-label', 'Version history');
+
+    const heading = document.createElement('h2');
+    heading.textContent = 'Version History';
+    section.appendChild(heading);
+
+    const list = document.createElement('ul');
+    list.className = 'legal-version-list';
+
+    const sorted = [...versions].sort((a, b) => b.revision - a.revision);
+    for (const item of sorted) {
+      const li = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = item.url;
+      link.textContent = `Revision ${item.revision} (${item.version})`;
+      li.appendChild(link);
+
+      const meta = document.createElement('span');
+      meta.textContent = ` — Effective ${formatDate(item.effectiveAt)}`;
+      li.appendChild(meta);
+
+      if (item.isCurrent) {
+        const badge = document.createElement('strong');
+        badge.textContent = ' · Current';
+        li.appendChild(badge);
+      }
+      list.appendChild(li);
+    }
+
+    section.appendChild(list);
+    main.appendChild(section);
+  } catch {
+    // Non-fatal: the policy page remains readable even if version history fails to load.
+  }
 }

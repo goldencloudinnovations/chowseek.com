@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "versionHash": "7e8e77d2793d6fa9d86a8dbcdc448684be09e2bcfa4b099a5ce5857f32eac731",
+  "lastUpdatedAt": "2026-08-19T07:39:04Z",
+  "notification": {
+    "id": "legal-2026-08-19-1",
+    "updatedAt": "2026-08-19T07:39:04Z",
+    "title": "Legal policies updated",
+    "body": "Our Terms & Conditions and Privacy Policy have been updated. Tap to review the latest versions.",
+    "policies": ["terms", "privacy"]
+  },
+  "terms": {
+    "revision": 1,
+    "version": "2026-08-19",
+    "url": "https://chowseek.com/terms/",
+    "versionUrl": "https://chowseek.com/terms/versions/2026-08-19/"
+  },
+  "privacy": {
+    "revision": 1,
+    "version": "2026-08-19",
+    "url": "https://chowseek.com/privacy/",
+    "versionUrl": "https://chowseek.com/privacy/versions/2026-08-19/"
+  }
+}
