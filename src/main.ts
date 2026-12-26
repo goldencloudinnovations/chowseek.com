@@ -39,11 +39,23 @@ function applyTheme(theme: Theme, persist: boolean): void {
   document.documentElement.dataset.theme = theme;
 
   const themeColor = theme === 'dark' ? '#11130F' : '#FBF8F1';
-  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => m.remove());
-  const metaTheme = document.createElement('meta');
-  metaTheme.name = 'theme-color';
-  metaTheme.content = themeColor;
-  document.head.appendChild(metaTheme);
+  const metaTheme =
+    document.getElementById('theme-color-meta') ??
+    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', themeColor);
+  }
+  const metaScheme =
+    document.getElementById('color-scheme-meta') ??
+    document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+  if (metaScheme) {
+    metaScheme.setAttribute('content', theme);
+  }
+  document.documentElement.style.colorScheme = theme;
+  document.documentElement.style.backgroundColor = themeColor;
+  if (document.body) {
+    document.body.style.backgroundColor = themeColor;
+  }
 
   const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
   if (toggle) {

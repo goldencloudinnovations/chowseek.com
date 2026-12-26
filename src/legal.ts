@@ -55,9 +55,23 @@ function resolveInitialTheme(): Theme {
 function applyTheme(theme: Theme): void {
   currentTheme = theme;
   document.documentElement.dataset.theme = theme;
-  const metaTheme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const themeColor = theme === 'dark' ? '#11130F' : '#FBF8F1';
+  const metaTheme =
+    document.getElementById('theme-color-meta') ??
+    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.content = theme === 'dark' ? '#11130F' : '#FBF8F1';
+    metaTheme.setAttribute('content', themeColor);
+  }
+  const metaScheme =
+    document.getElementById('color-scheme-meta') ??
+    document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+  if (metaScheme) {
+    metaScheme.setAttribute('content', theme);
+  }
+  document.documentElement.style.colorScheme = theme;
+  document.documentElement.style.backgroundColor = themeColor;
+  if (document.body) {
+    document.body.style.backgroundColor = themeColor;
   }
   const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
   if (toggle) {
