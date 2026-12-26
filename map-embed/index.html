@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Chowseek Map</title>
+  <style>
+    html, body, #map {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #F4EFE4;
+    }
+    @media (prefers-color-scheme: dark) {
+      html, body, #map {
+        background: #1E221A;
+      }
+    }
+  </style>
+  <script src="https://cdn.apple-mapkit.com/mk/5.x.x/mapkit.js" crossorigin="anonymous" defer></script>
+</head>
+<body>
+  <div id="map" aria-label="Restaurant location map"></div>
+  <script>
+    (function () {
+      var ALLOWED_ORIGIN = 'https://api.chowseek.com';
+      var pendingInit = null;
+      var activeMap = null;
+      var initialized = false;
+
+      function notifyParent(type) {
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: type }, ALLOWED_ORIGIN);
+          }
+        } catch (_) {}
+      }
+
+      function mountMap(cfg) {
+        if (initialized || !cfg || !cfg.token) return;
+        if (typeof window.mapkit === 'undefined') {
+          pendingInit = cfg;
+          return;
+        }
+        initialized = true;
+        try {
+          var isDark = typeof cfg.isDark === 'boolean'
+            ? cfg.isDark
+            : Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+          window.mapkit.init({
+            authorizationCallback: function (done) {
+              done(cfg.token);
+            }
+          });
+
+          window.mapkit.addEventListener('error', function () {
+            notifyParent('chowseek-map-error');
+          });
+
+          var coord = new window.mapkit.Coordinate(cfg.lat, cfg.lng);
+          var span = new window.mapkit.CoordinateSpan(0.0055, 0.0055);
+          var region = new window.mapkit.CoordinateRegion(coord, span);
+
+          var mapOptions = {
+            center: coord,
+            region: region,
+            colorScheme: isDark
+              ? window.mapkit.Map.ColorSchemes.Dark
+              : window.mapkit.Map.ColorSchemes.Light,
+            isScrollEnabled: false,
+            isZoomEnabled: false,
+            isRotationEnabled: false,
+            showsCompass: window.mapkit.FeatureVisibility.Hidden,
+            showsZoomControl: false,
+            showsMapTypeControl: false,
+            showsUserLocation: false,
+            showsUserLocationControl: false
+          };
+
+          if (window.mapkit.PointOfInterestFilter && window.mapkit.PointOfInterestFilter.filterExcludingAllCategories) {
+            mapOptions.pointOfInterestFilter = window.mapkit.PointOfInterestFilter.filterExcludingAllCategories;
+          }
+
+          activeMap = new window.mapkit.Map('map', mapOptions);
+
+          var marker = new window.mapkit.MarkerAnnotation(coord, {
+            color: '#DC752D',
+            title: cfg.name || '',
+            animates: false
+          });
+          activeMap.addAnnotation(marker);
+
+          notifyParent('chowseek-map-ready');
+
+          if (window.matchMedia) {
+            var mq = window.matchMedia('(prefers-color-scheme: dark)');
+            if (mq && mq.addEventListener) {
+              mq.addEventListener('change', function (e) {
+                if (activeMap) {
+                  activeMap.colorScheme = e.matches
+                    ? window.mapkit.Map.ColorSchemes.Dark
+                    : window.mapkit.Map.ColorSchemes.Light;
+                }
+              });
+            }
+          }
+        } catch (_) {
+          notifyParent('chowseek-map-error');
+        }
+      }
+
+      window.addEventListener('message', function (event) {
+        if (event.origin !== ALLOWED_ORIGIN) return;
+        var data = event.data;
+        if (!data || typeof data !== 'object') return;
+        if (data.type === 'chowseek-map-init') {
+          mountMap(data);
+        } else if (data.type === 'chowseek-map-theme' && activeMap && window.mapkit) {
+          activeMap.colorScheme = data.isDark
+            ? window.mapkit.Map.ColorSchemes.Dark
+            : window.mapkit.Map.ColorSchemes.Light;
+        }
+      });
+
+      window.addEventListener('load', function () {
+        if (pendingInit) {
+          mountMap(pendingInit);
+        }
+        notifyParent('chowseek-map-mount');
+      });
+
+      notifyParent('chowseek-map-mount');
+    })();
+  </script>
+</body>
+</html>

@@ -2,10 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
   <meta
     name="robots"
@@ -30,10 +27,9 @@
     "
   />
 
-  <meta
-    name="theme-color"
-    content="#0d100d"
-  />
+  <meta name="theme-color" content="#FBF8F1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#11130F" media="(prefers-color-scheme: dark)" />
+  <script>(function(){try{var s=localStorage.getItem('chowseek-theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;var c=t==='dark'?'#11130F':'#FBF8F1';document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.remove();});var m=document.createElement('meta');m.name='theme-color';m.content=c;document.head.appendChild(m);}catch(e){}})();</script>
 
   <link
     rel="icon"
